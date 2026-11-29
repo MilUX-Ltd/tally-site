@@ -1,8 +1,10 @@
 ---
 // The footer on every page: the page's own credit lines (the slot), then the
-// same links everywhere, including Get listed, and the built-by line.
+// same links everywhere, including Get listed, the built-by line, and the
+// other MilUX resources, each on its own site.
 import { getListedMailto } from '../lib/contact';
 import { NAV } from '../lib/nav';
+import { FAMILY } from '../lib/family';
 ---
 <footer class="site-footer">
   {Astro.slots.has('default') && <div class="footer-credits"><slot /></div>}
@@ -14,4 +16,5 @@ import { NAV } from '../lib/nav';
     </ul>
   </nav>
   <p class="footer-built">Built by <a href="https://milux.co.uk">MilUX</a> using AI-assisted engineering. <a href="/about">How Tally is built.</a></p>
+  <p class="footer-family">Also from MilUX: {FAMILY.map((r, i) => <>{i > 0 && ' · '}<a href={r.href}>{r.name}</a></>)}</p>
 </footer>
