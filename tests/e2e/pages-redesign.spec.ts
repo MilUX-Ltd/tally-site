@@ -201,6 +201,7 @@ test.describe('about page', () => {
       'Data sources and licences',
       'Get listed',
       'Correct a listing',
+      'How Tally fits with our other resources',
       'How it was built',
     ]);
 

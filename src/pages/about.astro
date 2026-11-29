@@ -8,6 +8,7 @@ import { longDate } from '../lib/company-page';
 import { CONTACT_EMAIL, getListedMailto } from '../lib/contact';
 import { clusterCount, defenceSites, siteData } from '../lib/site-data';
 import '../styles/editorial.css';
+import { FAMILY, FAMILY_PAGE } from '../lib/family';
 
 const data = siteData();
 const number = (n: number) => n.toLocaleString('en-GB');
@@ -141,6 +142,18 @@ const OGL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/ver
       <p>Every company page has a "Correct this listing" link. It opens an email to us with the company's name in the subject. Tell us what is wrong and where we can see the right details in public, and we will correct it.</p>
     </section>
   </div>
+
+  <section class="about-section about-split" aria-labelledby="family-heading">
+    <h2 id="family-heading">How Tally fits with our other resources</h2>
+    <div class="about-body">
+      <p>Tally is one of four resources from MilUX. Each does one job.</p>
+      <ul>
+        <li><strong>Tally</strong> shows who is in defence.</li>
+        {FAMILY.map((r) => <li><a href={r.href}><strong>{r.name}</strong></a> {r.does}</li>)}
+      </ul>
+      <p>Each one works without the others. Tally, Foothold and Alexandria are free to use; synoia is a paid product. <a href={FAMILY_PAGE}>See how they fit together.</a></p>
+    </div>
+  </section>
 
   <section class="about-section about-split" aria-labelledby="built-heading">
     <h2 id="built-heading">How it was built</h2>
