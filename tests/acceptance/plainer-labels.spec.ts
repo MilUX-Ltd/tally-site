@@ -44,8 +44,8 @@ test.describe('a plain sentence in place of the kicker', () => {
     ['/', 'It is free to use, built from public sources and needs no account.'],
     ['/ask-tally', 'It is read-only and needs no sign-up.'],
     ['/events', 'The clusters and events are from public sources.'],
-    ['/new', 'Added every week, from public sources.'],
-    ['/opportunities', 'Open calls from the clusters, soonest first.'],
+    ['/new', 'We add companies every week, from public sources.'],
+    ['/opportunities', 'These are open calls from the clusters, with the soonest first.'],
   ];
   for (const [path, sentence] of SENTENCES) {
     test(`${path} says it under the headline`, async ({ page }) => {

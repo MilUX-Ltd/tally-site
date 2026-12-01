@@ -44,7 +44,7 @@ test.describe('Funding', () => {
   test('opens with the headline, a plain sentence, purpose and facts from the data', async ({ page }) => {
     await page.goto('/opportunities');
     const hero = page.locator('header.page-hero');
-    await expect(hero.locator('.plain')).toHaveText('Open calls from the clusters, soonest first.');
+    await expect(hero.locator('.plain')).toHaveText('These are open calls from the clusters, with the soonest first.');
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Funding and opportunities.');
     await expect(hero.locator('.lede')).toContainText('regional defence and security clusters');
     const facts = hero.locator('dl.facts');
@@ -155,7 +155,7 @@ test.describe('New companies', () => {
   test('opens with the headline, a plain sentence, purpose and the feed link', async ({ page }) => {
     await page.goto('/new');
     const hero = page.locator('header.page-hero');
-    await expect(hero.locator('.plain')).toHaveText('Added every week, from public sources.');
+    await expect(hero.locator('.plain')).toHaveText('We add companies every week, from public sources.');
     await expect(hero.getByRole('heading', { level: 1 })).toHaveText('New on Tally.');
     await expect(hero.locator('.lede')).toContainText('Companies added in the last 12 weeks, newest first.');
     await expect(hero.getByRole('link', { name: /rss feed/i })).toHaveAttribute('href', '/new/feed.xml');
