@@ -42,7 +42,7 @@ test('get listed is site-wide', async ({ page }) => {
 
 test('about page explains tally', async ({ page }) => {
   await page.goto('/about');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/about tally/i);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('An open count of UK defence capability.');
   const main = page.locator('main');
   for (const text of [/public sources/i, /CC BY 4\.0/, /CC BY-NC 4\.0/, /built with AI/i, /get listed/i, /correct/i]) await expect(main).toContainText(text);
   expect(await subjectOf(main.getByRole('link', { name: /get listed/i }).first())).toBe('Tally: please list my company');

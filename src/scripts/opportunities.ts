@@ -77,7 +77,10 @@ if (spot) {
       link.href = source.href;
       link.textContent = source.textContent;
       const meta = spot.querySelector('.next-meta');
-      if (meta) meta.textContent = [li.querySelector('.tag')?.textContent, li.querySelector('.meta .mono')?.textContent, li.querySelector('.deadline')?.textContent].filter(Boolean).join(' · ');
+      if (meta) {
+        const kind = [li.querySelector('.tag')?.textContent, li.querySelector('.meta .mono')?.textContent].filter(Boolean).join(', ');
+        meta.textContent = [kind, li.querySelector('.deadline')?.textContent].filter(Boolean).join('. ');
+      }
     }
     showCount(spot.querySelector('.next-count'), nf.format(days), daysLeftUnit(days));
     spot.dataset.urgency = String(urgency(days));

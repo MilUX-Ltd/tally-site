@@ -46,7 +46,7 @@ const items = regions.map((f) => {
     y,
     side: labelSide(f.properties.lon, f.properties.lat),
     next: upcoming?.date ?? null,
-    note: !live ? (c ? STATUS_LABELS[c.status] : '') : n ? `${count(n, 'event', 'events')} · next ${dayMonth(upcoming!.date)}` : 'No events listed',
+    note: !live ? (c ? STATUS_LABELS[c.status] : '') : n ? `${count(n, 'event', 'events')}, next ${dayMonth(upcoming!.date)}` : 'No events listed',
   };
 });
 const pinned = items.filter((i) => i.n > 0);
@@ -75,7 +75,7 @@ const latY = (k: number, oy: number, lat: number) => oy + project(frame, 0, lat)
 const degrees = (v: number, positive: string, negative: string) => (v === 0 ? '0°' : `${Math.abs(v)}°${v > 0 ? positive : negative}`);
 const r = (v: number) => Math.round(v * 10) / 10;
 const scaleKm = 100;
-const titleLines = ['UK regional defence', 'and security clusters', `${liveCount} live · ${items.length - liveCount} not yet live`, `As of ${shortDate(asOf)}`];
+const titleLines = ['UK regional defence', 'and security clusters', `${liveCount} live, ${items.length - liveCount} not yet live`, `As of ${shortDate(asOf)}`];
 
 // The narrow drawing: the map alone, with short codes.
 const N = { width: 360, pad: 8 };

@@ -14,10 +14,10 @@ async function expectNoAxeViolations(page: Page) {
 }
 const sideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-test('opens with the kicker, the headline, one purpose sentence and a fact strip', async ({ page }) => {
+test('opens with the headline, a plain sentence, one purpose sentence and a fact strip', async ({ page }) => {
   await page.goto('/events');
   const hero = page.locator('header.page-hero');
-  await expect(hero.locator('.kicker')).toBeVisible();
+  await expect(hero.locator('.plain')).toHaveText('The clusters and events are from public sources.');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Regional defence clusters.');
   await expect(hero.locator('h1 .stop')).toHaveText('.');
   await expect(hero.locator('.lede')).toHaveCount(1);

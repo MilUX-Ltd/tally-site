@@ -715,10 +715,10 @@ export default function Explorer() {
         {countSentence}
       </p>
       <div class={mode === 'landing' ? 'lead hero' : 'lead'}>
-        {mode === 'landing' && <p class="mono kicker">Open directory · public sources · free to use</p>}
         <h1 class={mode === 'landing' ? 'display' : 'vh'}>
           Find UK defence capability<span class="stop">.</span>
         </h1>
+        {mode === 'landing' && <p class="plain">It is free to use, built from public sources and needs no account.</p>}
         {mode === 'landing' && <p class="lede">Companies, clusters and defence sites on one map. Search by capability and place, shortlist the companies you want and share the list.</p>}
         <SearchForm
           compact={listed}

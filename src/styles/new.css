@@ -19,7 +19,7 @@
 /* Growth over time */
 .growth { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; padding-top: 28px; border-top: 1.5px solid var(--ink); }
 .growth-stage { min-width: 0; }
-.growth h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; color: var(--clay); }
+.growth h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; line-height: 1.5; color: var(--clay); }
 .growth h2::before { content: ''; flex: none; width: 26px; height: 2px; background: var(--signal); }
 .growth-total { margin: 14px 0 0; color: var(--ink); }
 .growth-total output { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; line-height: 1.1; }
@@ -57,7 +57,7 @@
 .growth-groups thead th, .growth-groups thead td { padding-top: 12px; padding-bottom: 10px; color: var(--ink-3); font-weight: 500; border-bottom: 1.5px solid var(--ink); }
 .growth-groups tbody th { font-weight: 600; font-size: 14.5px; line-height: 1.25; color: var(--ink); }
 .growth-groups .num { text-align: right; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
-.growth-groups thead .num { font-weight: 500; font-size: 11px; }
+.growth-groups thead .num { font-weight: 500; font-size: 12px; }
 .growth-groups .bar-cell { width: 34%; padding-right: 16px; }
 .growth-groups .bar { height: 12px; background: var(--paper); }
 
@@ -129,7 +129,6 @@
   .newp .page-hero { margin: 16px 0 32px; }
   .growth-total output { font-size: 20px; }
   .growth-axis b { font-size: 13px; }
-  .growth-axis .mono { font-size: 9.5px; letter-spacing: 0.04em; }
   .growth-axis.many li:not(.is-current) b { visibility: hidden; }
   .growth-groups th, .growth-groups td { padding-left: 12px; }
   .growth-groups .bar-cell { width: 26%; padding-right: 12px; }
@@ -138,7 +137,7 @@
   .week-strip { gap: 4px; padding: 14px 10px 12px; }
   .week-strip b { font-size: 13px; }
   .week-strip .bar { height: 64px; }
-  .week-strip .mono { font-size: 9.5px; letter-spacing: 0.02em; visibility: hidden; }
+  .week-strip .mono { visibility: hidden; }
   .week-strip li:nth-child(3n) .mono { visibility: visible; align-self: center; }
   .week-strip li:last-child .mono { align-self: flex-end; }
   .new-week { grid-template-columns: minmax(0, 1fr); }

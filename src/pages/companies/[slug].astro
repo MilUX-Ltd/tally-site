@@ -70,7 +70,6 @@ const stop = !/[.!?)]$/.test(company.name.trim());
     <div class="company-main">
       <header class="page-hero company-hero">
         <p class="company-back"><a href="/" data-explorer-link>Back to search</a></p>
-        <p class="mono kicker">Company profile</p>
         <h1 class:list={{ 'has-stop': stop }}>{company.name}</h1>
         <p class="mono company-location">{where.text}</p>
         {closed && <p class="company-closed">{closedNote(closed)}</p>}
@@ -118,7 +117,7 @@ const stop = !/[.!?)]$/.test(company.name.trim());
           <ul class="contracts">
             {awards.map((a) => (
               <li>
-                <span class="contract-meta mono"><time datetime={a.date}>{longDate(a.date)}</time> · {a.buyer}</span>
+                <span class="contract-meta mono"><time datetime={a.date}>{longDate(a.date)}</time>, {a.buyer}</span>
                 <a href={a.url} rel="noopener nofollow">{a.title}</a>
                 <span class="contract-value">{formatMoney(a.value)}</span>
               </li>

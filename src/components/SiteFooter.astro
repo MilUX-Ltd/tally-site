@@ -15,6 +15,6 @@ import { FAMILY } from '../lib/family';
       <li><a href={getListedMailto()}>Get listed</a></li>
     </ul>
   </nav>
-  <p class="footer-built">Built by <a href="https://milux.co.uk">MilUX</a> using AI-assisted engineering. <a href="/about">How Tally is built.</a></p>
-  <p class="footer-family">Also from MilUX: {FAMILY.map((r, i) => <>{i > 0 && ' · '}<a href={r.href}>{r.name}</a></>)}</p>
+  <p class="footer-built">Built by <a href="https://milux.co.uk">MilUX</a>, founded by <a href="https://milux.co.uk/about/">Matt Odell</a>, using AI-assisted engineering. <a href="/about">How Tally is built.</a></p>
+  <p class="footer-family">Also from MilUX: {FAMILY.map((r, i) => <>{i > 0 && (i === FAMILY.length - 1 ? ' and ' : ', ')}<a href={r.href}>{r.name}</a></>)}.</p>
 </footer>
