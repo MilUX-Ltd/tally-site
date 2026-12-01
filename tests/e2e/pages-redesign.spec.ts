@@ -44,10 +44,10 @@ async function expectFloors(page: Page, path: string) {
   expect(violations).toEqual([]);
 }
 
-/** The page opens in the house style: a kicker, then the headline. */
+/** The page opens in the house style: the headline, with no kicker above it. */
 async function expectHouseHero(page: Page) {
   const hero = page.locator('main .page-hero');
-  await expect(hero.locator('.kicker').first()).toBeVisible();
+  await expect(hero.locator('.kicker')).toHaveCount(0);
   await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
   const family = await hero.getByRole('heading', { level: 1 }).evaluate((el) => getComputedStyle(el).fontFamily);
   expect(family).toMatch(/Manrope/);
@@ -190,7 +190,7 @@ test.describe('about page', () => {
   test('is an editorial page in the house style', async ({ page }) => {
     await page.goto('/about');
     await expectHouseHero(page);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/about tally/i);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('An open count of UK defence capability.');
     await expect(page.locator('main .page-hero .display')).toBeVisible();
 
     const headings = (await page.locator('main h2').allTextContents()).map((h) => h.trim());

@@ -142,7 +142,7 @@ test('1. Landing: the map fills the window in 3D under the headline, one search 
   expect(await pitch(page)).toBeGreaterThan(30);
   expect(await mapCall(page, 'getLayer', 'hex-3d')).toBe('fill-extrusion');
 
-  await expect(page.getByText('Open directory · public sources · free to use')).toBeVisible();
+  await expect(page.getByText('It is free to use, built from public sources and needs no account.')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find UK defence capability.');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByText('Companies, clusters and defence sites on one map. Search by capability and place, shortlist the companies you want and share the list.')).toBeVisible();
@@ -219,7 +219,7 @@ test('3. Results state: the compact search bar, a chip for every filter, Clear a
   await page.goto('/?cap=cyber&accr=accr-ce-plus');
   await waitForMap(page);
   // The hero gives way to the compact bar; the page keeps its heading for assistive technology.
-  await expect(page.getByText('Open directory · public sources · free to use')).toBeHidden();
+  await expect(page.getByText('It is free to use, built from public sources and needs no account.')).toBeHidden();
   await expect(page.getByRole('group', { name: 'Example searches' })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find UK defence capability.');
   await expect(what(page)).toBeVisible();

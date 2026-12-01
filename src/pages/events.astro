@@ -78,8 +78,8 @@ const number = (n: number) => n.toLocaleString('en-GB');
   <div class="events-page">
     <div class="events-top">
       <header class="page-hero events-hero">
-        <p class="mono kicker">Clusters and events · Public sources</p>
         <h1>Regional defence clusters<span class="stop">.</span></h1>
+        <p class="plain">The clusters and events are from public sources.</p>
         <p class="lede">Where each of the UK's regional defence and security clusters works, what it has coming up, and how to find the companies in it.</p>
         <p class="hero-jumps">
           <a class="btn btn-primary" href="#next-up">See what is next</a>
@@ -117,7 +117,7 @@ const number = (n: number) => n.toLocaleString('en-GB');
                     <li class="next-event" data-audience="public">
                       <p class="mono next-cluster">{clusterName(e.cluster)}</p>
                       <p class="next-title">{e.link ? <a href={e.link} rel="noopener noreferrer">{e.title}</a> : e.title}</p>
-                      {(e.time || e.where) && <p class="next-meta">{[e.time, e.where].filter(Boolean).join(' · ')}</p>}
+                      {(e.time || e.where) && <p class="next-meta">{[e.time, e.where].filter(Boolean).join(', ')}</p>}
                     </li>
                   ) : (
                     <li class="next-event is-members" data-audience="members">
@@ -245,7 +245,7 @@ const number = (n: number) => n.toLocaleString('en-GB');
                     e.audience === 'public' ? (
                       <li class="event public" data-audience="public">
                         <h4>{e.link ? <a href={e.link} rel="noopener noreferrer">{e.title}</a> : e.title}</h4>
-                        <p class="meta">{[clusterName(e.cluster), e.time, e.where].filter(Boolean).join(' · ')}</p>
+                        <p class="meta">{[clusterName(e.cluster), e.time, e.where].filter(Boolean).join(', ')}</p>
                         {e.summary && <p>{e.summary}</p>}
                         {e.link ? null : byId.get(e.cluster)?.web ? (
                           <p><a href={byId.get(e.cluster)?.web} rel="noopener noreferrer">{clusterName(e.cluster)} cluster website</a></p>

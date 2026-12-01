@@ -35,8 +35,8 @@ const groups: Array<{ id: string; heading: string; note: string | null; list: Op
   <div class="fund">
     <div class="fund-top">
       <header class="page-hero">
-        <p class="mono kicker">Open calls · From the clusters · Soonest first</p>
         <h1>Funding and opportunities<span class="stop">.</span></h1>
+        <p class="plain">These are open calls from the clusters, with the soonest first.</p>
         <p class="lede">Open funding calls and opportunities shared by the UK's regional defence and security clusters, from their public websites and pages.</p>
         <dl class="facts">
           <div><dd>{items.length}</dd><dt class="mono">Open calls</dt></div>
@@ -53,7 +53,7 @@ const groups: Array<{ id: string; heading: string; note: string | null; list: Op
             <span class="u">{closingMonth(next.deadline)}</span>
           </p>
           <p class="next-title"><a href={next.link} rel="noopener noreferrer">{next.title}</a></p>
-          <p class="mono next-meta">{KIND_LABELS[next.kind]} · {clusterName(next.cluster)} cluster · <span class="next-date">Closes {closingDate(next.deadline)}{next.time ? `, ${next.time}` : ''}</span></p>
+          <p class="mono next-meta">{KIND_LABELS[next.kind]}, {clusterName(next.cluster)} cluster. <span class="next-date">Closes {closingDate(next.deadline)}{next.time ? `, ${next.time}` : ''}</span></p>
         </div>
       )}
     </div>

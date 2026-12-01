@@ -21,7 +21,6 @@
 /* About */
 .about-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: none; margin-bottom: 72px; }
 .about-hero h1 { margin: 0; }
-.about-hero h1 .kicker { line-height: 1.5; }
 .about-hero .display { display: block; margin: 16px 0 20px; }
 .about-hero .lede { max-width: 33em; }
 .about-marks { margin: 0; padding: 20px 20px 14px; background: var(--white); border: 1.5px solid var(--ink); box-shadow: var(--shadow-card); align-self: start; }
@@ -82,7 +81,6 @@
 
 /* Ask Tally: a contents column beside the instructions. */
 .ask-tally .page-hero { max-width: 62rem; }
-.kicker-sep::before { content: '·'; margin-right: 10px; }
 .docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .docs-nav { align-self: start; padding: 14px 16px; background: var(--white); border: 1.5px solid var(--ink); }
 .docs-nav p { margin: 0 0 6px; color: var(--ink-3); }

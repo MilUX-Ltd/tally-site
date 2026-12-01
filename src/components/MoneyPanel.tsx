@@ -246,7 +246,7 @@ export default function MoneyPanel(p: Props) {
                     <a href={companyPath(w.company.id)}>{w.company.name}</a>
                     <span class="money-win">
                       {formatMoney(w.value)}
-                      <span class="money-count"> · {contracts(w.count)}</span>
+                      <span class="money-count"> ({contracts(w.count)})</span>
                     </span>
                   </li>
                 ))}
