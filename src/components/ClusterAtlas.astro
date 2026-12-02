@@ -1,6 +1,7 @@
 ---
 // The cluster atlas: every cluster region on one flat map, drawn as SVG at
-// build time, with a pin for each cluster's upcoming events. No script. Two
+// build time, with a pin counting the upcoming events each cluster has shared
+// (shown on the cluster's area; the venue may be elsewhere). No script. Two
 // drawings share one set of outlines: a wide one with every cluster named
 // beside the map (each name leads to its card), and a narrow one for phones
 // with short codes. A legend and a table give the same information as text.
@@ -46,13 +47,15 @@ const items = regions.map((f) => {
     y,
     side: labelSide(f.properties.lon, f.properties.lat),
     next: upcoming?.date ?? null,
-    note: !live ? (c ? STATUS_LABELS[c.status] : '') : n ? `${count(n, 'event', 'events')}, next ${dayMonth(upcoming!.date)}` : 'No events listed',
+    note: !live ? (c ? STATUS_LABELS[c.status] : '') : n ? `${n} shared, next ${dayMonth(upcoming!.date)}` : 'No events listed',
   };
 });
 const pinned = items.filter((i) => i.n > 0);
 const liveCount = items.filter((i) => i.live).length;
 const summary = `Map of the UK's ${items.length} regional defence and security cluster areas. ${
-  pinned.length ? `${count(pinned.length, 'cluster has', 'clusters have')} upcoming events: ${pinned.map((i) => `${i.name} ${i.n}`).join(', ')}.` : 'No cluster has upcoming events listed.'
+  pinned.length
+    ? `${count(pinned.length, 'cluster has', 'clusters have')} shared upcoming events: ${pinned.map((i) => `${i.name} ${i.n}`).join(', ')}. Each is shown on the area of the cluster that shared it; the venue may be somewhere else.`
+    : 'No cluster has shared upcoming events.'
 } The table after the map gives the same information.`;
 
 // The wide drawing: the map in the middle, names down each side.
@@ -190,7 +193,7 @@ const nHeight = Math.ceil(frame.height * nk + N.pad * 2);
   <figcaption>
     <div class="atlas-legend">
       <div class="legend-group">
-        <span class="mono">Upcoming events</span>
+        <span class="mono">Events shared</span>
         <ul class="legend-ramp">
           <li><svg class="legend-swatch" viewBox="0 0 26 14" aria-hidden="true" focusable="false"><rect class="atlas-region r0" x="1" y="1" width="24" height="12" /></svg>None</li>
           {[1, 2, 3, 4].map((step) => (
@@ -200,7 +203,7 @@ const nHeight = Math.ceil(frame.height * nk + N.pad * 2);
       </div>
       <div class="legend-group">
         <svg class="legend-swatch legend-pin" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect class="atlas-pin-box" x="1" y="1" width="20" height="20" /><text class="atlas-pin-count" x="11" y="15.5" text-anchor="middle">2</text></svg>
-        <span>A cluster's upcoming events, pinned to its area</span>
+        <span>Events each cluster has shared, shown on that cluster's area. The venue may be somewhere else.</span>
       </div>
       <div class="legend-group">
         <svg class="legend-swatch" viewBox="0 0 26 14" aria-hidden="true" focusable="false"><rect class="atlas-region is-pending" fill="url(#atlas-hatch-small)" x="1" y="1" width="24" height="12" /></svg>
@@ -213,7 +216,7 @@ const nHeight = Math.ceil(frame.height * nk + N.pad * 2);
         <table>
           <caption>Clusters on the map</caption>
           <thead>
-            <tr><th scope="col">Cluster</th><th scope="col">Map code</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Upcoming events</th><th scope="col">Next event</th></tr>
+            <tr><th scope="col">Cluster</th><th scope="col">Map code</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Events shared</th><th scope="col">Next shared event</th></tr>
           </thead>
           <tbody>
             {[...items].sort((a, b) => a.name.localeCompare(b.name, 'en-GB')).map((i) => (

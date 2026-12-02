@@ -48,7 +48,8 @@ test('the map draws every cluster region and pins the upcoming events, without J
   await expect(map.locator('a.atlas-label', { hasText: 'South Central' })).toHaveAttribute('href', '#c-SCRDSC');
   // A legend explains the fills, the pin and the dashed outline.
   const legend = atlas.locator('.atlas-legend');
-  await expect(legend).toContainText(/upcoming events/i);
+  // The pin counts the events a cluster has shared (approved wording, 2 December 2026).
+  await expect(legend).toContainText(/events each cluster has shared/i);
   await expect(legend).toContainText(/not yet live/i);
   await context.close();
 });

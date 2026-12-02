@@ -16,6 +16,7 @@ import {
   companyLocator,
   companyPath,
   labelsFor,
+  locationCaption,
   longDate,
   metaDescription,
   nearestSites,
@@ -137,7 +138,7 @@ const stop = !/[.!?)]$/.test(company.name.trim());
           <div class="where-point">
             <p class="where-place">{where.text}</p>
             <p class="mono where-coords">{locator.north} {locator.east}</p>
-            <p class="where-approx">Approximate location</p>
+            <p class="where-approx">{locationCaption(company)}</p>
           </div>
         </Locator>
       )}
