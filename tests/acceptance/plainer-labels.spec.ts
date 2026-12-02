@@ -93,7 +93,7 @@ test.describe('who made it', () => {
   test('About says who makes Tally and what each resource is for', async ({ page }) => {
     await page.goto('/about');
     const main = page.locator('main');
-    await expect(main.locator('section[aria-labelledby="built-heading"]')).toContainText('Tally is made by MilUX, a small design and delivery consultancy for defence and security.');
+    await expect(main.locator('section[aria-labelledby="founder-heading"]')).toContainText('Tally is made by MilUX, a small design and delivery consultancy for defence and security');
     await expect(main.locator('section[aria-labelledby="family-heading"]')).toContainText('Tally helps you find companies. Foothold helps you understand the sector and run your company in it. Alexandria helps you do the work.');
   });
 });
