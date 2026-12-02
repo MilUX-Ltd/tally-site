@@ -9,6 +9,7 @@ import { CONTACT_EMAIL, getListedMailto } from '../lib/contact';
 import { clusterCount, defenceSites, siteData } from '../lib/site-data';
 import '../styles/editorial.css';
 import { FAMILY, FAMILY_PAGE } from '../lib/family';
+import AboutMilux from '../components/AboutMilux.astro';
 
 const data = siteData();
 const number = (n: number) => n.toLocaleString('en-GB');
@@ -142,6 +143,10 @@ const OGL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/ver
     </section>
   </div>
 
+  <AboutMilux>
+    <p>Tally is the same directory of UK defence companies that we use in our own work, and it is free for anyone to use. If you get in touch about your own work, it is me you will speak to, and there is more about me and about MilUX on <a href="https://milux.co.uk/about/">our About page</a>.</p>
+  </AboutMilux>
+
   <section class="about-section about-split" aria-labelledby="family-heading">
     <h2 id="family-heading">How Tally fits with our other resources</h2>
     <div class="about-body">
@@ -157,7 +162,7 @@ const OGL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/ver
   <section class="about-section about-split" aria-labelledby="built-heading">
     <h2 id="built-heading">How it was built</h2>
     <div class="about-body">
-      <p>Tally is made by MilUX, a small design and delivery consultancy for defence and security. Tally was built by <a href="https://milux.co.uk">MilUX</a>. It was built with AI, using our agentic engineering method: decisions recorded first, acceptance tests written before code, and every change through automated checks and human review. If you would like to know more, please <a href="https://milux.co.uk/contact/">get in touch</a>.</p>
+      <p>Tally was built with AI, using our agentic engineering method: decisions recorded first, acceptance tests written before code, and every change through automated checks and human review. If you would like to know more, please <a href="https://milux.co.uk/contact/">get in touch</a>.</p>
     </div>
   </section>
 </Base>
