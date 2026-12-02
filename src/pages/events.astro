@@ -71,6 +71,8 @@ function weeks(ym: string): Array<Array<number | null>> {
 }
 const pad = (n: number) => String(n).padStart(2, '0');
 const clusterName = (id: string) => byId.get(id)?.name ?? id;
+// The cluster on an event is the cluster that shared it; the venue may be outside its area.
+const sharedBy = (id: string) => `Shared by the ${clusterName(id)} cluster`;
 const publicCount = events.filter((e) => e.audience === 'public').length;
 const number = (n: number) => n.toLocaleString('en-GB');
 ---
@@ -115,13 +117,13 @@ const number = (n: number) => n.toLocaleString('en-GB');
                 {list.map((e) =>
                   e.audience === 'public' ? (
                     <li class="next-event" data-audience="public">
-                      <p class="mono next-cluster">{clusterName(e.cluster)}</p>
+                      <p class="mono next-cluster">{sharedBy(e.cluster)}</p>
                       <p class="next-title">{e.link ? <a href={e.link} rel="noopener noreferrer">{e.title}</a> : e.title}</p>
                       {(e.time || e.where) && <p class="next-meta">{[e.time, e.where].filter(Boolean).join(', ')}</p>}
                     </li>
                   ) : (
                     <li class="next-event is-members" data-audience="members">
-                      <p class="mono next-cluster">{clusterName(e.cluster)}</p>
+                      <p class="mono next-cluster">{sharedBy(e.cluster)}</p>
                       <p class="next-signpost">{e.text}</p>
                       <p class="next-meta"><a href={e.link} rel="noopener noreferrer">Join the cluster</a></p>
                     </li>
@@ -159,21 +161,21 @@ const number = (n: number) => n.toLocaleString('en-GB');
             <dl class="cluster-facts">
               <div><dt class="mono">Status</dt><dd class="cluster-status">{STATUS_LABELS[c.status]}</dd></div>
               <div><dt class="mono">Members recorded</dt><dd class:list={['cluster-members', { 'is-none': members == null }]}>{members == null ? 'Not recorded' : number(members)}</dd></div>
-              <div><dt class="mono">Upcoming events</dt><dd>{n}</dd></div>
+              <div><dt class="mono">Events shared</dt><dd>{n}</dd></div>
             </dl>
             {next == null ? (
               <div class="cluster-next">
-                <p class="mono">Next event</p>
+                <p class="mono">Next shared event</p>
                 <p>No upcoming events listed.</p>
               </div>
             ) : next.audience === 'public' ? (
               <div class="cluster-next" data-audience="public">
-                <p class="mono">Next event</p>
+                <p class="mono">Next shared event</p>
                 <p><a href={`#d-${next.date}`}>{shortDate(next.date)}</a>: {next.title}</p>
               </div>
             ) : (
               <div class="cluster-next" data-audience="members">
-                <p class="mono">Next event</p>
+                <p class="mono">Next shared event</p>
                 <p>{shortDate(next.date)}: {next.text}</p>
               </div>
             )}
@@ -245,7 +247,8 @@ const number = (n: number) => n.toLocaleString('en-GB');
                     e.audience === 'public' ? (
                       <li class="event public" data-audience="public">
                         <h4>{e.link ? <a href={e.link} rel="noopener noreferrer">{e.title}</a> : e.title}</h4>
-                        <p class="meta">{[clusterName(e.cluster), e.time, e.where].filter(Boolean).join(', ')}</p>
+                        <p class="mono event-cluster">{sharedBy(e.cluster)}</p>
+                        {(e.time || e.where) && <p class="meta">{[e.time, e.where].filter(Boolean).join(', ')}</p>}
                         {e.summary && <p>{e.summary}</p>}
                         {e.link ? null : byId.get(e.cluster)?.web ? (
                           <p><a href={byId.get(e.cluster)?.web} rel="noopener noreferrer">{clusterName(e.cluster)} cluster website</a></p>
@@ -253,7 +256,7 @@ const number = (n: number) => n.toLocaleString('en-GB');
                       </li>
                     ) : (
                       <li class="event members" data-audience="members">
-                        <h4>{clusterName(e.cluster)}</h4>
+                        <h4>{sharedBy(e.cluster)}</h4>
                         <p>{e.text}</p>
                         <p><a href={e.link} rel="noopener noreferrer">Join the cluster</a></p>
                       </li>
@@ -269,7 +272,7 @@ const number = (n: number) => n.toLocaleString('en-GB');
 
     <div class="area-notes">
       <p class="mono">Notes on the map</p>
-      <p>Areas are approximate and some overlap: Greater Lincolnshire shares ground with East Midlands and Yorkshire, so smaller areas are drawn on top. Some places, such as Berkshire, Milton Keynes and North Somerset, have no cluster. Map colours show upcoming events and are not the clusters' own brand colours. Boundaries: Office for National Statistics, licensed under the <a href={regionsData.licence_url} rel="noopener noreferrer">Open Government Licence v3.0</a>. Contains OS data © Crown copyright and database right 2025.</p>
+      <p>Areas are approximate and some overlap: Greater Lincolnshire shares ground with East Midlands and Yorkshire, so smaller areas are drawn on top. Some places, such as Berkshire, Milton Keynes and North Somerset, have no cluster. Map colours show the upcoming events each cluster has shared, wherever they take place, and are not the clusters' own brand colours. Boundaries: Office for National Statistics, licensed under the <a href={regionsData.licence_url} rel="noopener noreferrer">Open Government Licence v3.0</a>. Contains OS data © Crown copyright and database right 2025.</p>
     </div>
   </div>
 

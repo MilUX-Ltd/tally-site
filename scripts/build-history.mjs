@@ -2,7 +2,8 @@
 // Clones MilUX-Ltd/tally with full history, takes one snapshot of
 // tally-data.json per month (the last commit touching it in that month; a
 // month with no commit carries the previous one forward), counts companies
-// overall and per capability group, and writes public/data/history.json
+// overall and per capability group (the latest month without the companies
+// the site treats as closed, so it matches the home page), and writes public/data/history.json
 // (git-ignored). With TALLY_DATA_SOURCE=fixture it reads the synthetic history
 // in tests/fixtures instead, so tests never touch the network.
 // Usage: node scripts/build-history.mjs
@@ -10,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { companyIds, slimTaxonomy } from './fetch-data.mjs';
+import { companyIds, moneyIds, slimCompaniesHouse, slimTaxonomy, withoutClosed } from './fetch-data.mjs';
 
 const REPO = 'https://github.com/MilUX-Ltd/tally';
 const FILE = 'tally-data.json';
@@ -72,6 +73,25 @@ export function historyFromSnapshots(snapshots, taxonomy) {
     return { month, carried, total: companies.length, groups };
   });
   return { groups: t.groups.map((g) => ({ slug: g.slug, label: g.label })), months };
+}
+
+/**
+ * Leaves the companies the site treats as closed out of the latest month only,
+ * so its total and group counts match the directory on the home page. Earlier
+ * months keep every company listed then. Uses the build's own closed list
+ * (companies-house.json through slimCompaniesHouse, keyed by Tally id) and
+ * withoutClosed, with ids given to the latest snapshot as fetch-data gives them.
+ * @param {{ month: string, carried?: boolean, companies: { name?: string, tags?: string[] }[] }[]} snapshots oldest first
+ * @param {{ closed: Record<string, unknown> }} ch slimmed companies-house.json
+ */
+export function leaveOutClosed(snapshots, ch) {
+  if (!snapshots.length) return snapshots;
+  const last = snapshots[snapshots.length - 1];
+  const ids = companyIds(last.companies);
+  const { open } = withoutClosed({ companies: last.companies.map((c, i) => ({ ...c, id: ids[i] })) }, ch);
+  const keep = new Set(open.companies.map((c) => c.id));
+  const companies = last.companies.filter((_, i) => keep.has(ids[i]));
+  return [...snapshots.slice(0, -1), { ...last, companies }];
 }
 
 // Added dates: when each company was first listed. A company is matched across
@@ -141,7 +161,8 @@ export function assertAddedDatesSane(added, mainlineCommits) {
 
 const companiesOf = (raw) => (Array.isArray(raw?.companies) ? raw.companies : []);
 
-function fromGit() {
+/** @param {{ closed: Record<string, unknown> }} ch slimmed companies-house.json, as fetch-data wrote it */
+function fromGit(ch) {
   const dir = mkdtempSync(join(tmpdir(), 'tally-history-'));
   try {
     const git = (...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -170,7 +191,7 @@ function fromGit() {
         const [sha, date] = line.split(' ');
         return { date, names: companiesOf(JSON.parse(git('show', `${sha}:${FILE}`))).map((c) => c.name) };
       });
-    return { history: historyFromSnapshots(snapshots, taxonomy), mainline };
+    return { history: historyFromSnapshots(leaveOutClosed(snapshots, ch), taxonomy), mainline };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -178,16 +199,23 @@ function fromGit() {
 
 const readFixture = (name) => JSON.parse(readFileSync(new URL(`../tests/fixtures/${name}`, import.meta.url), 'utf8'));
 
-/** The synthetic history in tests/fixtures: commits that each list the fixture companies present then. */
+/**
+ * The synthetic history in tests/fixtures: commits that each list the fixture
+ * companies present then. As in the fixture build, the directory includes the
+ * Companies House test companies, and the closed ones are left out of the
+ * latest month through the fixture companies-house.json.
+ */
 export function fromFixture() {
   const read = readFixture;
   const data = read('tally-data.json');
+  data.companies = [...companiesOf(data), ...companiesOf(read('tally-data-closed.json'))];
+  const ch = slimCompaniesHouse(read('companies-house.json'), moneyIds(data));
   const { commits } = read('history.json');
   const byName = new Map(companiesOf(data).map((c) => [c.name, c]));
   const picked = pickMonthly(commits);
   const shaNames = new Map(commits.map((c) => [c.sha, c.companies]));
   const snapshots = picked.map((p) => ({ month: p.month, carried: p.carried, companies: shaNames.get(p.sha).map((n) => byName.get(n)).filter(Boolean) }));
-  return historyFromSnapshots(snapshots, read('taxonomy.json'));
+  return historyFromSnapshots(leaveOutClosed(snapshots, ch), read('taxonomy.json'));
 }
 
 /** Added dates for the fixture companies, from the synthetic history. */
@@ -204,7 +232,8 @@ export function addedFromFixture() {
 
 async function main() {
   const fixture = process.env.TALLY_DATA_SOURCE === 'fixture';
-  const fromRepo = fixture ? null : fromGit();
+  // The closed list fetch-data.mjs (which runs first) wrote for the build.
+  const fromRepo = fixture ? null : fromGit(JSON.parse(readFileSync(new URL('../.tally/companies-house.json', import.meta.url), 'utf8')));
   const history = { generated: new Date().toISOString(), ...(fixture ? fromFixture() : fromRepo.history) };
   if (!history.months.length) throw new Error('no history found; refusing to write an empty file');
   const dir = new URL('../public/data/', import.meta.url);

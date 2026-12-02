@@ -374,6 +374,15 @@ export function companyLocator(company: Company, countries?: Country[]): Locator
   };
 }
 
+/**
+ * The caption by a placed company's position. A company placed from Companies
+ * House sits at its registered office, which may be an accountant's or a
+ * formation agent's address rather than where it works.
+ */
+export function locationCaption(company: Pick<Company, 'location_source'>): string {
+  return company.location_source === 'companies-house' ? 'Placed at its registered office, which may not be where it works.' : 'Approximate location';
+}
+
 export interface NearSite {
   id: string;
   name: string;

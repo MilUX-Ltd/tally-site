@@ -23,7 +23,7 @@ describe('leaveOutClosed', () => {
 
   it('leaves the closed companies out of the latest month', () => {
     const out = leaveOutClosed(snapshots, ch);
-    expect(out.at(-1).companies.map((c: { name: string }) => c.name)).toEqual(['Open Ltd', 'New Ltd']);
+    expect(out.at(-1)!.companies.map((c) => c.name)).toEqual(['Open Ltd', 'New Ltd']);
     expect(out.at(-1)).toMatchObject({ month: '2026-11', carried: false });
   });
 
@@ -55,7 +55,7 @@ describe('the fixture history', () => {
 
   it("gives the latest month the home page's total and group counts", () => {
     const h = fromFixture();
-    const last = h.months.at(-1);
+    const last = h.months.at(-1)!;
     expect(last.total).toBe(open.count);
     const groupOf = new Map(open.taxonomy.capabilities.map((c: { slug: string; group: string }) => [c.slug, c.group]));
     for (const g of h.groups) {

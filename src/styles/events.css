@@ -201,6 +201,7 @@
 .event h4 a { text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
 .event p { margin: 5px 0 0; font-size: 14.5px; overflow-wrap: anywhere; }
 .event .meta { font-size: 13px; color: var(--ink-3); }
+.event .event-cluster { font-size: 13px; color: var(--clay); }
 .event p a { font-weight: 700; color: var(--ink); }
 @media (max-width: 560px) {
   .event-day { grid-template-columns: minmax(0, 1fr); gap: 12px; }
