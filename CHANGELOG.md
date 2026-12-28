@@ -4,6 +4,9 @@ All notable changes to the Tally site. Versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Security
+- Security: updates close every open advisory in the lockfile. `wrangler` is 4.177.0, which brings a fixed `ws`; `cross-spawn` is 7.1.2 and `minimatch` 11.0.28. `css-select` 7.0.0, `css-what` 8.1.0 and `domutils` 4.1.0 are held by an npm override, because svgo 4.1.0 still asks for the older, affected versions and Dependabot cannot raise them on its own. Remove the overrides once svgo asks for these versions itself.
+
 ### Changed
 - New companies: the latest month of the growth chart leaves out the companies the site treats as closed (the same Companies House list and `withoutClosed` the build uses for the directory), so its total and group counts match the home page. Earlier months are unchanged. The note under the chart adds "Companies that have since closed are counted in the months they were listed." Approved by Matt, 2 December 2026. Tests: `tests/unit/history-closed.test.ts`, `tests/e2e/agreed-fixes.spec.ts`; the fixture history's latest commit now lists the closed test company.
 - Company pages: a company placed from Companies House reads "Placed at its registered office, which may not be where it works." by its position; every other company keeps "Approximate location". Approved by Matt, 2 December 2026. Tests: `tests/unit/location-caption.test.ts`, `tests/e2e/agreed-fixes.spec.ts`; one fixture company is now placed from Companies House.
