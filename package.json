@@ -22,25 +22,25 @@
     "data": "node scripts/fetch-data.mjs && node scripts/build-history.mjs"
   },
   "dependencies": {
-    "@astrojs/preact": "6.1.6",
-    "@modelcontextprotocol/server": "2.4.0",
-    "astro": "7.4.13",
+    "@astrojs/preact": "6.1.7",
+    "@modelcontextprotocol/server": "2.6.0",
+    "astro": "7.5.3",
     "h3-js": "4.5.0",
-    "maplibre-gl": "6.16.0",
-    "preact": "11.2.0",
+    "maplibre-gl": "6.23.1",
+    "preact": "11.3.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.1",
-    "@types/node": "26.1.0",
-    "eslint": "10.15.0",
-    "eslint-plugin-astro": "2.1.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.73.0",
-    "vitest": "4.1.12",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2",
     "wrangler": "4.177.0"
   },
   "overrides": {
